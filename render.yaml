@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: urban-grouse
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: node .output/server/index.mjs
+    envVars:
+      - key: NITRO_PRESET
+        value: render_com
+      - key: NODE_VERSION
+        value: "20"
