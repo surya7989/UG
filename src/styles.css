@@ -1,0 +1,142 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-body: "Carlito", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-full: 9999px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand tokens */
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-grouse: var(--grouse);
+  --color-grouse-foreground: var(--grouse-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-alert: var(--alert);
+  --color-alert-foreground: var(--alert-foreground);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+
+  --color-status-working: var(--status-working);
+  --color-status-working-bg: var(--status-working-bg);
+  --color-status-busy: var(--status-busy);
+  --color-status-busy-bg: var(--status-busy-bg);
+  --color-status-out: var(--status-out);
+  --color-status-out-bg: var(--status-out-bg);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --signal: oklch(0.905 0.171 96.5); /* #FFDE59 */
+  --signal-foreground: oklch(0.18 0.02 90);
+  --grouse: oklch(0.478 0.128 155); /* #087842 */
+  --grouse-foreground: oklch(0.98 0.005 90);
+  --ink: oklch(0.17 0 0); /* #0B0C0C */
+  --ink-foreground: oklch(0.98 0.005 90);
+  --alert: oklch(0.59 0.202 32); /* #D6402C */
+  --alert-foreground: oklch(0.98 0.005 90);
+  --paper: oklch(0.977 0.006 95); /* #FAF9F5 */
+  --line: oklch(0.918 0.008 90); /* #E6E3D8 */
+
+  --status-working: var(--grouse);
+  --status-working-bg: oklch(0.95 0.04 155);
+  --status-busy: oklch(0.62 0.13 80);
+  --status-busy-bg: oklch(0.96 0.06 95);
+  --status-out: var(--alert);
+  --status-out-bg: oklch(0.95 0.04 30);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--grouse);
+  --primary-foreground: var(--grouse-foreground);
+  --secondary: var(--signal);
+  --secondary-foreground: var(--signal-foreground);
+  --muted: var(--line);
+  --muted-foreground: oklch(0.45 0.01 90);
+  --accent: var(--signal);
+  --accent-foreground: var(--ink);
+  --destructive: var(--alert);
+  --destructive-foreground: var(--alert-foreground);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--grouse);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-body);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono,
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  color: var(--color-grouse);
+}
